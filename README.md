@@ -1,164 +1,115 @@
-<div align="center">
-  <img src="ui/favicon.svg" width="72" height="72" alt="Logotipo de GROK QUANT">
-  <h1>GROK QUANT</h1>
-  <p><strong>Paper trading autónomo. Sin sorpresas.</strong><br>
-  Mesa de siete agentes que investiga, valida, gestiona riesgo y ejecuta sobre 100 USDT simulados. Sin órdenes reales, sin claves de exchange y sin CDN.</p>
-  <p>
-    <a href="http://127.0.0.1:8010/"><img src="https://img.shields.io/badge/Panel_local-0B0C0E?style=for-the-badge&amp;labelColor=D98E5A" alt="Panel local"></a>
-    <img src="https://img.shields.io/badge/Python-3.14-3776AB?style=for-the-badge&amp;labelColor=0B0C0E" alt="Python 3.14">
-    <img src="https://img.shields.io/badge/FastAPI-0.168-009485?style=for-the-badge&amp;labelColor=0B0C0E" alt="FastAPI">
-    <img src="https://img.shields.io/badge/Binance_USDM-En_vivo-F0B90B?style=for-the-badge&amp;labelColor=0B0C0E" alt="Binance USDM en vivo">
-    <img src="https://img.shields.io/badge/Ollama-IA_local-7FD6B2?style=for-the-badge&amp;labelColor=0B0C0E" alt="Ollama local">
-    <img src="https://img.shields.io/badge/Licencia-Propietaria-D98E5A?style=for-the-badge&amp;labelColor=0B0C0E" alt="Licencia propietaria">
-  </p>
-</div>
+# GROK QUANT
 
-<table>
-  <tr>
-    <td width="72%" valign="top">
-      <a href="http://127.0.0.1:8010/">
-        <img src="docs/screenshots/desktop-home.png" alt="Panel de GROK QUANT en escritorio" width="100%">
-      </a>
-    </td>
-    <td width="28%" valign="top">
-      <a href="http://127.0.0.1:8010/">
-        <img src="docs/screenshots/mobile-home.png" alt="Panel de GROK QUANT en móvil" width="100%">
-      </a>
-    </td>
-  </tr>
-</table>
+> Una mesa de **paper trading 24/7** con siete agentes especializados, datos de mercado de Binance USDM, capital simulado de **100 USDT**, base SQLite local y un panel web oscuro propio (sin CDN ni paso de build).
 
-## La mesa
+**Solo simulación.** No se envían órdenes reales ni se necesitan claves de exchange.
 
-**GROK QUANT** es un sistema de *paper trading* 24/7: observa Binance USDM, investiga 25 variantes de estrategia en seis familias, las somete a siete pruebas, reparte capital entre las aprobadas y ejecuta en papel con comisiones, slippage y funding. Todo se guarda en SQLite y se sirve en un panel oscuro propio, sin frameworks frontend ni peticiones a terceros.
+## Estado actual (verificado 17/12/2026)
 
-Hoy, con datos reales, hay **25 variantes rechazadas y 0 aprobadas**: la mesa permanece en **NO TRADE**. No se relajan umbrales ni se inventan operaciones para maquillar el resultado.
-
-## Qué incluye
-
-- **Siete agentes numerados** del 00 al 06: Jefe de Gabinete, Inteligencia, Investigación, Validación, Cartera, Riesgo y Ejecución, cada uno con permisos acotados.
-- **Investigación honesta**: 25 variantes en 6 familias, corte entrenamiento/OOS, sensibilidad de parámetros, Monte Carlo y Sharpe deflacionado.
-- **Veto vinculante del CRO**: límites por operación, pérdida diaria, drawdown, exposición, correlación y liquidez; nadie puede anularlo.
-- **Ejecución en papel**: stop, breakeven, take-profit, trailing ATR y time-stop, con costes realistas y capital simulado de 100 USDT.
-- **Narrativa sin clave**: Ollama local (`qwen2.5-coder:3b-32k`) reescribe solo las respuestas de la consola; si no está, todo sigue en modo determinista.
-- **Panel editorial oscuro**: equity y velas en Canvas, mapa de correlaciones, informes Markdown, consola `ask`, KILL con confirmación y fuentes vendorizadas.
-- **Persistencia local**: SQLite con WAL, copia diaria, poda automática y `origin` para distinguir calentamiento de operaciones reales simuladas.
-- **Dos comandos para arrancar**: entorno listo y servicio en segundo plano, sin build ni configuración previa.
-
-## Stack
-
-| Capa | Elección |
-| --- | --- |
-| Backend | Python 3.14, FastAPI y uvicorn |
-| Datos | ccxt (Binance USDM) con fallback sintético determinista |
-| Cálculo | pandas, numpy, backtests vectorizados y Monte Carlo |
-| Persistencia | SQLite con WAL |
-| IA | Ollama local compatible con OpenAI; Grok opcional con `XAI_API_KEY` |
-| Interfaz | HTML, CSS y JavaScript vanilla; Canvas puro y fuentes locales |
-| Control | `install.sh`, `start.sh` y `quant.sh` |
-| Diseño | Sistema documentado en [`DESIGN.md`](DESIGN.md) |
-
-## Estructura
-
-```text
-.
-├── install.sh              # Instalación en un comando
-├── start.sh                # Arranque en un comando
-├── quant.sh                # start | stop | restart | status | log | test | reset
-├── config/settings.yaml    # Toda la configuración
-├── gq/                     # Mesa, agentes, backtest, métricas, mercado y LLM
-├── ui/                     # Panel SPA, estilos, fuentes y favicon
-├── tests/                  # 10 pruebas pytest
-├── docs/screenshots/       # Capturas de escritorio y móvil
-├── AGENTS.md               # Guía para agentes
-├── DESIGN.md               # Dirección visual
-├── LICENSE                 # Licencia propietaria estricta
-└── README.md
-```
-
-## Puesta en marcha
-
-Tras clonar el repositorio:
-
-```bash
-./install.sh   # crea .venv, instala dependencias y prepara .env
-./start.sh     # lanza la mesa en segundo plano
-```
-
-Abrir [http://127.0.0.1:8010](http://127.0.0.1:8010). La API responde desde el primer momento y el panel muestra el progreso mientras sincroniza mercado e investigación (~1 minuto la primera vez).
-
-```bash
-git clone https://github.com/fj2009/grok-quant.git
-cd grok-quant
-./install.sh
-./start.sh
-```
-
-## Uso diario
-
-```bash
-./quant.sh status   # proceso, salud y resumen
-./quant.sh log      # seguir el registro
-./quant.sh restart
-./quant.sh stop
-./quant.sh test     # 10 pruebas, ~13 s
-./quant.sh reset --yes
-```
-
-**Consola:** escribe en «Pregunta al Jefe de Gabinete…» o usa `POST /api/ask`:
-
-```bash
-curl -s http://127.0.0.1:8010/api/ask \
-  -H 'Content-Type: application/json' \
-  -d '{"question":"¿Por qué no opera el sistema?"}'
-```
-
-**API:** `/api/health`, `/api/state`, `/api/agents`, `/api/market/{base}`, `/api/reports/{id}`, `/api/reports/generate`, `/api/command`. Documentación interactiva en [`/api/docs`](http://127.0.0.1:8010/api/docs).
-
-## Calidad aplicada
-
-- **Diez pruebas automáticas** con datos sintéticos deterministas: indicadores, estrategias, backtests, métricas, API y flujo investigación → validación → cartera.
-- **Modo dado honesto**: la fuente efectiva (`live`, `synthetic` o `mixed`) se etiqueta siempre en el panel y en la API.
-- **Sin red en la interfaz**: cero CDN, tipografías locales, Canvas sin librerías y Markdown escapado antes de pintarse.
-- **Bajo consumo**: modelo local de 3B solo bajo demanda, contexto limitado y ciclo de mesa de 30 s.
-- **Accesibilidad**: foco visible, botones etiquetados, `aria-label` en gráficos y respeto a `prefers-reduced-motion`.
-- **Seguridad local**: escucha en `127.0.0.1:8010`, sin autenticación; no exponer a una red sin añadir una capa de acceso.
-
-## Estado verificado · 17/12/2026
-
-| Campo | Dato |
-| --- | --- |
+| Métrica | Valor |
+|---|---|
 | Versión | `1.0.0` |
-| Fuente | Binance USDM en vivo (`ccxt`) |
+| Fuente de datos | `live` (Binance USDM vía ccxt) |
 | Equity simulada | `100,00 USDT` |
 | Operaciones | `0` |
-| Variantes | `25` en `6` familias |
+| Estrategias evaluadas | `25` variantes en `6` familias |
 | Candidatas / aprobadas / rechazadas | `0 / 0 / 25` |
-| Cartera | **NO TRADE** — sin estrategias aprobadas |
-| Narrativa | Ollama local, sin clave |
+| Validación fuera de muestra | `0 / 0` |
+| Cartera | **NO TRADE** — el sistema permanece en NO TRADE por ausencia de estrategias aprobadas |
 | Control | `kill=false`, `paused=false` |
+
+La mejor variante quedó cerca pero no pasó las siete pruebas: **«Expansión · porcentual»** (score `+0.52`, 93 operaciones, PnL `+0.67 USDT`, Sharpe `1.66`, PF `1.15`, DD máx. `1.22%`, acierto `40.9%`) falla *Resistencia a cambios de parámetros* (3/6 = 50% < 60%) y *Rentabilidad ajustada al riesgo* (PF < 1,15). La segunda, **«Reversión · Bandas estrechas»** (score `+0.27`), solo falla *Rentabilidad ajustada al riesgo* (PF `1.11`). El sistema no fuerza aprobaciones: sin estrategia validada, no opera.
+
+## Arranque rápido
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+cp .env.example .env      # opcional: XAI_API_KEY, GQ_HOST, GQ_PORT
+./quant.sh start          # arranca en http://127.0.0.1:8010
+```
+
+El primer arranque tarda ~1 minuto: sincroniza el mercado y lanza la investigación (~40 s en vivo). El panel muestra la pantalla de carga y la API responde desde el inicio (`booted: false`).
+
+```bash
+./quant.sh status         # proceso, health y resumen de estado
+./quant.sh log            # tail -f de logs/server.log
+./quant.sh restart
+./quant.sh stop
+./quant.sh test           # pytest (10 pruebas)
+./quant.sh reset --yes    # detiene y archiva data/grokquant.db en data/archive-<ts>/
+```
+
+Abrir `http://127.0.0.1:8010`. El puerto y host se cambian con `GQ_HOST` / `GQ_PORT` en `.env` o en `config/settings.yaml`. Documentación interactiva de la API: `http://127.0.0.1:8010/api/docs`.
+
+## Arquitectura
+
+```
+Binance USDM (ccxt)  ──┐
+                       ▼
+               MarketData (15m, fallback sintético etiquetado)
+               │
+     ┌───────────────┼─────────────────┐
+     ▼               ▼                 ▼
+  01 Intel       02 Research ──► 03 Validator
+  (cada hora)   (02:00 UTC/día)  (tras investigación)
+     │                │                 │
+     │                ▼                 ▼
+     │         Estrategias        04 Portfolio (15 min)
+     │         (25 variantes)     (correlación, vol objetivo, pesos)
+     │                                  │
+     └──────────────┐                   ▼
+                    ▼            06 Execution (velas 15m)
+               05 CRO ◄───────── señales aprobadas / cartera
+          (veto vinculante,
+           kill switch, límites)
+                    │
+                    ▼
+           Paper Account (100 USDT)
+                    │
+                    ▼
+          SQLite + FastAPI + UI (00 Jefe de Gabinete: informes y consola)
+```
+
+- **Ciclo principal (`gq/desk.py`):** cada 30 s refresca tickers, actualiza la cuenta en papel (stops, trailing, breakeven, time‑stop, TP), ejecuta al agente `execution`, reevalúa `cro`, registra equity y decide tareas programadas.
+- **Persistencia:** `data/grokquant.db` (SQLite, WAL) con estrategias, operaciones, señales, equity, eventos e informes y pares clave‑valor de cada agente. Copia diaria en `data/backups/` (se conservan 7); poda: equity no‑warmup >45 días, eventos >60 días, señales >30 días.
+- **Interfaz:** `ui/` servido como estáticos por FastAPI en el mismo puerto. Sin frameworks frontend ni CDN; ver `DESIGN.md`.
+- **Los siete agentes** (tabla arriba): 00 Jefe de Gabinete, 01 Explorador de Mercados, 02 Investigador de Estrategias, 03 Validador Independiente, 04 Gestor de Cartera, 05 Responsable de Riesgos, 06 Trader de Ejecución.
+
+## Metodología
+
+- **Universo y datos:** `BTC/USDT:USDT`, `ETH/USDT:USDT`, `AAVE/USDT:USDT`, `ARB/USDT:USDT`, `TIA/USDT:USDT`. Velas cerradas de 15 min; `history_days: 60`; caché de mercado 45 s y de funding 300 s.
+- **Investigación:** 25 variantes en 6 familias (`momentum_breakout` 5, `trend_following` 4, `mean_reversion` 4, `pullback_continuation` 4, `volatility_expansion` 4, `adaptive_mix` 4). Cada variante se parametriza sobre indicadores (EMA, RSI, MACD, ATR, ADX, Bandas de Bollinger, Donchian, volumen) y se puntúa con una fórmula compuesta por Sharpe, PnL neto, PF, consistencia, drawdown y actividad.
+- **Siete pruebas de investigación** (`research.py`, corte train/OOS interno 70/30): rentabilidad neta tras costes, drawdown máximo ≤ 12 %, estabilidad entre mercados y periodos, validación OOS interna, resistencia a cambios de parámetros (≥ 60 % vecinos positivos), simulación Monte Carlo (500 runs; P5 ≥ −6 %, prob. beneficio ≥ 55 %) y rentabilidad ajustada al riesgo (Sharpe ≥ 0.55, PF ≥ 1.15, ≥ 16 ops).
+- **Sólo** las que pasan las 7 se convierten en `CANDIDATE`.
+- **Validador independiente** (`validator.py`, 7 comprobaciones): muestra suficiente, rentabilidad OOS, profit factor, Sharpe OOS, drawdown OOS, estabilidad OOS y deflated Sharpe ≥ 0.90; aplica costes × 1.5 y exige ventana OOS no vista. Resultado persistido: `APPROVED` o `REJECTED_VALIDATION`.
+
+## Configuración y seguridad
+
+- Todo en `config/settings.yaml` (riesgo, investigación, cartera, datos, informes, LLM, servidor). `gq/config.py` expone un `DotDict` mutable con validación de entorno.
+- `.env` (no versionado) se carga solo desde `quant.sh`: `XAI_API_KEY`, `XAI_MODEL`, `GQ_HOST`, `GQ_PORT`. `GQ_DATA_DIR`/`GQ_LOG_DIR`/`GQ_LOG_LEVEL` también se respetan.
+- La UI y la API escuchan por defecto en `127.0.0.1:8010`. **No hay autenticación**: no exponer fuera de localhost sin añadir capa de acceso.
+- Solo *paper trading*: no existen claves de exchange ni envío de órdenes reales.
+- La clave de xAI nunca se escribe en logs, base de datos, informes ni respuestas; `redact()` limpia patrones sensibles en eventos de error.
+
+## API
+
+| Método | Ruta | Descripción |
+|---|---|---|
+| `GET` | `/api/health` | `{ok, version, paper, booted, running, source, ts, boot_error}` |
+| `GET` | `/api/state` | Estado completo para el panel |
+| `GET` | `/api/reports/{report_id}` | Informe completo (`id`, `ts`, `kind`, `title`, `body` Markdown). 404 si no existe. |
+| `POST` | `/api/reports/generate` | `{"kind":"morning"\|"evening"}` → `{ok, id, kind, title}`. |
+| `POST` | `/api/command` | `{"command":"KILL"\|"PAUSE"\|"RESUME", "reason":"…"}`. |
+| `POST` | `/api/ask` | `{"question":"…"}` (máx. 600 caracteres) → `{answer}`. Preguntas directas de control (`kill`, `pausa`, `resume`…) ejecutan el comando. |
+| `GET` | `/api/market/{base}?limit=180` | Velas y métricas del activo (`base` p. ej. `BTC`; `limit` 40–500). |
+| `GET` | `/api/agents` | Snapshot de los siete agentes. |
+| `GET` | `/api/docs` | Swagger UI (generado por FastAPI). |
+
+La consola `ask` reconoce intenciones en español: estado, riesgo (drawdown, exposición, límites, bloqueos), posiciones, operaciones/señales, mercado/régimen, estrategias/cartera, investigación y rechazos, «por qué no opera», ayuda y órdenes directas.
 
 ## Licencia
 
-**Propietaria y estricta.** El código, el diseño, las estrategias, la documentación y los recursos originales son © 2026 **fj2009 (ItoxCard)**. Se publican como copia de referencia: no se autoriza su redistribución, copia, apropiación, modificación ni uso en proyectos de terceros sin permiso escrito del autor. La publicación del repositorio no concede derechos de uso. Condiciones completas en [`LICENSE`](LICENSE).
+**Todos los derechos reservados.** Este proyecto se publica como copia de referencia del autor. Queda prohibida la redistribución, la copia, la apropiación, la modificación y la creación de obras derivadas sin autorización escrita. Consulta [`LICENSE`](LICENSE).
 
-Las dependencias de terceros y las fuentes tipográficas conservan sus propias licencias.
-
-## Notas
-
-- La narrativa con IA local necesita Ollama en `127.0.0.1:11434` con `qwen2.5-coder:3b-32k`; sin él, la consola responde de forma determinista.
-- El resultado actual de **NO TRADE** es intencionado: las 25 variantes no superan los filtros de robustez con 60 días de histórico.
-- El panel no tiene autenticación: está pensado para uso local en `127.0.0.1`.
-
-## Créditos
-
-- Diseño y desarrollo: **fj2009 (ItoxCard)**.
-- Tipografías: Instrument Serif, Sora y JetBrains Mono, vendorizadas en `ui/assets/fonts/`.
-- Datos de mercado: Binance USDM vía `ccxt`.
-- Narrativa local: Ollama con `qwen2.5-coder:3b-32k`.
-
----
-
-<div align="center">
-  <sub>© 2026 GROK QUANT · Paper trading 100% simulado.<br>Código y diseño © 2026 fj2009 (ItoxCard) · Licencia propietaria estricta.</sub>
-</div>
+Diseño de la interfaz: ver `DESIGN.md`. Guía para agentes que trabajen en este repositorio: ver `AGENTS.md`.
