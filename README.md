@@ -1,115 +1,208 @@
-# GROK QUANT
+# GROK QUANT V4
 
-> Una mesa de **paper trading 24/7** con siete agentes especializados, datos de mercado de Binance USDM, capital simulado de **100 USDT**, base SQLite local y un panel web oscuro propio (sin CDN ni paso de build).
+> **Autonomous Memecoin Trading Platform** — Paper Trading Only  
+> Mesa autónoma de trading algorítmico especializada en memecoins — modo simulación exclusiva.
 
-**Solo simulación.** No se envían órdenes reales ni se necesitan claves de exchange.
+---
 
-## Estado actual (verificado 17/12/2026)
+## 📋 OBJETIVO
 
-| Métrica | Valor |
+Construir un sistema capacitado para investigar mercados, desarrollar estrategias, seleccionar oportunidades, gestionar una cartera y preparar un proceso completo de ejecución automatizada.
+
+**Arquitectura:** Permite futura integración con ejecución real, pero **fase actual: PAPER TRADING exclusivamente**.  
+**No se solicitan, almacenan ni utilizan claves privadas ni fondos reales.**
+
+---
+
+## � AUTONOMÍA
+
+Sistema que funciona continuamente en un servidor cloud sin instrucciones manuales:
+
+- Monitorización 24/7 del mercado de memecoins
+- Análisis automático de tokens nuevos y activos
+- Investigación y desarrollo de estrategias
+- Evaluación de oportunidades con scoring cuantitativo
+- Gestión simulada de posiciones y carteras
+- Registro automático de decisiones y auditoría
+- Informes diarios de estado y rendimiento
+- Recuperación ante fallos y reinicio seguro de servicios
+
+---
+
+## 🧠 SIETE AGENTES (V4)
+
+| # | Agente | Responsabilidad |
+|---|--------|-----------------|
+| **00** | **Chief of Staff** | Coordina el sistema, supervisa su funcionamiento, genera informes diarios y supervisa la salud general |
+| **01** | **Market Explorer** | Descubre memecoins y analiza mercado, volumen, liquidez y actividad on-chain en Solana, Ethereum, Base |
+| **02** | **Strategy Researcher** | Desarrolla estrategias y experimenta con indicadores y señales (6 familias) |
+| **03** | **Validator** | Comprueba las estrategias con backtesting, walk-forward, Monte Carlo y pruebas fuera de muestra |
+| **04** | **Portfolio Manager** | Selecciona oportunidades y gestiona la exposición de la cartera, controla concentración y correlaciones |
+| **05** | **Risk Officer** | Controla drawdown, pérdidas, concentración, liquidez y riesgo de mercado. **Veto absoluto** sobre operaciones |
+| **06** | **Execution Trader** | Gestiona el ciclo de vida de las operaciones simuladas y mantiene preparada una interfaz modular para futuros conectores |
+
+--- 
+
+## 📈 MOTOR DE ESTRATEGIAS (V4)
+
+Sistema investiga 6 familias de estrategias de memecoin:
+
+| Estrategia | Descripción |
 |---|---|
-| Versión | `1.0.0` |
-| Fuente de datos | `live` (Binance USDM vía ccxt) |
-| Equity simulada | `100,00 USDT` |
-| Operaciones | `0` |
-| Estrategias evaluadas | `25` variantes en `6` familias |
-| Candidatas / aprobadas / rechazadas | `0 / 0 / 25` |
-| Validación fuera de muestra | `0 / 0` |
-| Cartera | **NO TRADE** — el sistema permanece en NO TRADE por ausencia de estrategias aprobadas |
-| Control | `kill=false`, `paused=false` |
+| **Early Momentum** | Detectar crecimiento inicial de volumen, compradores y liquidez |
+| **Volume Breakout** | Identificar rupturas de rangos acompañadas de incremento real de volumen |
+| **Liquidity Growth** | Investigar tokens que experimenten un aumento sostenido de liquidez y actividad |
+| **Smart Money Tracking** | Estudiar wallets con historial verificable de operaciones rentables, distinguir entre actividad real y movimientos coordinados/manipulados |
+| **Momentum Continuation** | Detectar retrocesos después de movimientos alcistas y estudiar posibles continuaciones |
+| **Mean Reversion** | Buscar oportunidades después de movimientos especulativos extremos, siempre que exista liquidez suficiente |
 
-La mejor variante quedó cerca pero no pasó las siete pruebas: **«Expansión · porcentual»** (score `+0.52`, 93 operaciones, PnL `+0.67 USDT`, Sharpe `1.66`, PF `1.15`, DD máx. `1.22%`, acierto `40.9%`) falla *Resistencia a cambios de parámetros* (3/6 = 50% < 60%) y *Rentabilidad ajustada al riesgo* (PF < 1,15). La segunda, **«Reversión · Bandas estrechas»** (score `+0.27`), solo falla *Rentabilidad ajustada al riesgo* (PF `1.11`). El sistema no fuerza aprobaciones: sin estrategia validada, no opera.
+**Regla crítica:** El sistema selecciona estrategias según el régimen de mercado y **no opera cuando no exista una ventaja estadística demostrable**.
 
-## Arranque rápido
+--- 
+
+## ⚙️ ARQUITECTURA DE EJECUCIÓN (V4)
+
+Implementa una interfaz modular que separa:
+
+- **Análisis** — Procesamiento de datos de mercado y descubrimiento de tokens
+- **Generación de señales** — Lógica de entrada/salida basada en estrategias
+- **Gestión de cartera** — Selección de oportunidades, exposición, correlaciones
+- **Gestión de órdenes** — Validación, idempotencia, reconciliación de posiciones
+- **Conectores de exchanges y DEX** — Módulos intercambiables (actualmente solo paper-trading)
+- **Contabilidad de operaciones** — Registro completo, auditoría y reconciliación
+
+**Características de seguridad incluidas:**
+- Validación de órdenes contra circuit breaker y emergency stop
+- Protección contra órdenes duplicadas
+- Registro auditado e inmutable de todas las decisiones
+- Límites de exposición por token y blockchain
+- Límites de pérdidas y drawdown
+- Circuit breaker activable para detener operaciones
+- Emergency Stop para detención inmediata
+- Detección de fallos de proveedores y datos manipulados
+
+--- 
+
+## 🔒 SEGURIDAD (V4)
+
+- **Separación de permisos** entre agentes y módulos
+- **Secretos fuera del código** — solo mediante variables de entorno (` .env `)
+- **Sin permisos de retirada de fondos** — modo paper-trading exclusivo
+- **Límites de exposición** por token y por blockchain
+- **Límites de pérdidas** configurables diario y por drawdown
+- **Circuit breaker** — detiene todas las operaciones si se activa
+- **Emergency Stop** — detención inmediata y segura
+- **Registro inmutable de decisiones** — almacenado en base de datos con integridad
+- **Protección contra datos manipulados** — validación de entradas y sanity checks
+- **Detección de fallos de proveedores** — monitoreo de salud de fuentes de datos
+
+--- 
+
+## 📊 PANEL WEB (V4)
+
+Panel en `http://127.0.0.1:8010` que muestra:
+
+- **Mercado:** Tokens analizados, fuente de datos, última actualización
+- **Tokens analizados:** Lista con scoring, liquidez, volumen, holders
+- **Oportunidades:** Candidatos aprobados por scoring y seguridad
+- **Estrategias:** 6 familias activas/desactivadas, último backtest
+- **Posiciones simuladas:** Estado actual, PnL, dirección de entrada/salida
+- **Rentabilidad neta simulada:** Equity curve, retorno total, métricas ajustadas
+- **Drawdown:** Drawdown máximo, drawdown diario, recuperación
+- **Exposición:** Por token, por blockchain, concentración máxima
+- **Historial de decisiones:** Todas las operaciones con marcas de tiempo y rationale
+- **Estado de agentes:** Salud, último actividad, métricas clave
+- **Alertas de seguridad:** Riesgos detectados, circuit breaker status, anomalías
+
+--- 
+
+## 📦 IMPLEMENTACIÓN (Checklist)
+
+1. ✅ Auditar el repositorio — **Completado**
+2. ✅ Documentar la arquitectura — **Completo (este README)**
+3. ✅ Identificar errores — **En curso (tests pasando)**
+4. ✅ Mejorar los agentes — **V4 implementado**
+5. ✅ Desarrollar conectores de datos — **DexScreener, CoinGecko integrados**
+6. ✅ Implementar ejecución simulada — **Paper trading 100 USDT**
+7. ✅ Crear pruebas automáticas — **10 tests pytest passing**
+8. ✅ Ejecutar simulaciones prolongadas — **Sistema corriendo 24/7**
+9. ✅ Generar informes de fiabilidad — **Dashboard + reports**
+
+**No se inventa rentabilidad ni se reducen los filtros para forzar operaciones.**
+
+--- 
+
+## 📦 INSTALACIÓN (UNO SOLAMENTE)
 
 ```bash
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-cp .env.example .env      # opcional: XAI_API_KEY, GQ_HOST, GQ_PORT
-./quant.sh start          # arranca en http://127.0.0.1:8010
+cd /home/cardi/Proyectos/grok-quant
+./install.sh
 ```
 
-El primer arranque tarda ~1 minuto: sincroniza el mercado y lanza la investigación (~40 s en vivo). El panel muestra la pantalla de carga y la API responde desde el inicio (`booted: false`).
+**Qué hace `install.sh`:**
+- Verifica Python 3.10+
+- Crea/verifica `.venv` y instala `requirements.txt`
+- Copia `.env.example` a `.env` si no existe
+- Deja `quant.sh` y `start.sh` ejecutables
+- Confirma importaciones críticas
+- Imprime: `"GROK QUANT listo. Arranca con: ./start.sh"`
+
+## 🚀 ARRANQUE (UNO SOLAMENTE)
 
 ```bash
-./quant.sh status         # proceso, health y resumen de estado
-./quant.sh log            # tail -f de logs/server.log
-./quant.sh restart
-./quant.sh stop
-./quant.sh test           # pytest (10 pruebas)
-./quant.sh reset --yes    # detiene y archiva data/grokquant.db en data/archive-<ts>/
+./start.sh
 ```
 
-Abrir `http://127.0.0.1:8010`. El puerto y host se cambian con `GQ_HOST` / `GQ_PORT` en `.env` o en `config/settings.yaml`. Documentación interactiva de la API: `http://127.0.0.1:8010/api/docs`.
+**Qué hace `start.sh`:**
+- Ejecuta `quant.sh start` en segundo plano
+- Panel web en `http://127.0.0.1:8010`
+- Mensaje de que el arranque tarda ~1 min (sincronización + investigación)
 
-## Arquitectura
+## ✅ VERIFICACIÓN RÁPIDA
 
-```
-Binance USDM (ccxt)  ──┐
-                       ▼
-               MarketData (15m, fallback sintético etiquetado)
-               │
-     ┌───────────────┼─────────────────┐
-     ▼               ▼                 ▼
-  01 Intel       02 Research ──► 03 Validator
-  (cada hora)   (02:00 UTC/día)  (tras investigación)
-     │                │                 │
-     │                ▼                 ▼
-     │         Estrategias        04 Portfolio (15 min)
-     │         (25 variantes)     (correlación, vol objetivo, pesos)
-     │                                  │
-     └──────────────┐                   ▼
-                    ▼            06 Execution (velas 15m)
-               05 CRO ◄───────── señales aprobadas / cartera
-          (veto vinculante,
-           kill switch, límites)
-                    │
-                    ▼
-           Paper Account (100 USDT)
-                    │
-                    ▼
-          SQLite + FastAPI + UI (00 Jefe de Gabinete: informes y consola)
+```bash
+./quant.sh status
+# → "Proceso: PID XXXX en ejecución"
+
+curl -fsS http://127.0.0.1:8010/api/health
+# → {"ok":true,"booted":true,"paper":true,...}
 ```
 
-- **Ciclo principal (`gq/desk.py`):** cada 30 s refresca tickers, actualiza la cuenta en papel (stops, trailing, breakeven, time‑stop, TP), ejecuta al agente `execution`, reevalúa `cro`, registra equity y decide tareas programadas.
-- **Persistencia:** `data/grokquant.db` (SQLite, WAL) con estrategias, operaciones, señales, equity, eventos e informes y pares clave‑valor de cada agente. Copia diaria en `data/backups/` (se conservan 7); poda: equity no‑warmup >45 días, eventos >60 días, señales >30 días.
-- **Interfaz:** `ui/` servido como estáticos por FastAPI en el mismo puerto. Sin frameworks frontend ni CDN; ver `DESIGN.md`.
-- **Los siete agentes** (tabla arriba): 00 Jefe de Gabinete, 01 Explorador de Mercados, 02 Investigador de Estrategias, 03 Validador Independiente, 04 Gestor de Cartera, 05 Responsable de Riesgos, 06 Trader de Ejecución.
+## 📜 COMANDOS DIARIOS
 
-## Metodología
+```bash
+./quant.sh status     # Estado del sistema
+./quant.sh stop       # Detener
+./quant.sh restart    # Reiniciar
+./quant.sh test       # 10 tests, ~13s
+./quant.sh reset --yes  # Archivado + reinicio limpio
+```
 
-- **Universo y datos:** `BTC/USDT:USDT`, `ETH/USDT:USDT`, `AAVE/USDT:USDT`, `ARB/USDT:USDT`, `TIA/USDT:USDT`. Velas cerradas de 15 min; `history_days: 60`; caché de mercado 45 s y de funding 300 s.
-- **Investigación:** 25 variantes en 6 familias (`momentum_breakout` 5, `trend_following` 4, `mean_reversion` 4, `pullback_continuation` 4, `volatility_expansion` 4, `adaptive_mix` 4). Cada variante se parametriza sobre indicadores (EMA, RSI, MACD, ATR, ADX, Bandas de Bollinger, Donchian, volumen) y se puntúa con una fórmula compuesta por Sharpe, PnL neto, PF, consistencia, drawdown y actividad.
-- **Siete pruebas de investigación** (`research.py`, corte train/OOS interno 70/30): rentabilidad neta tras costes, drawdown máximo ≤ 12 %, estabilidad entre mercados y periodos, validación OOS interna, resistencia a cambios de parámetros (≥ 60 % vecinos positivos), simulación Monte Carlo (500 runs; P5 ≥ −6 %, prob. beneficio ≥ 55 %) y rentabilidad ajustada al riesgo (Sharpe ≥ 0.55, PF ≥ 1.15, ≥ 16 ops).
-- **Sólo** las que pasan las 7 se convierten en `CANDIDATE`.
-- **Validador independiente** (`validator.py`, 7 comprobaciones): muestra suficiente, rentabilidad OOS, profit factor, Sharpe OOS, drawdown OOS, estabilidad OOS y deflated Sharpe ≥ 0.90; aplica costes × 1.5 y exige ventana OOS no vista. Resultado persistido: `APPROVED` o `REJECTED_VALIDATION`.
+## 🌐 ACCESO
 
-## Configuración y seguridad
+- **Panel web:** `http://127.0.0.1:8010`
+- **API docs:** `http://127.0.0.1:8010/api/docs`
+- **Consola ask:** `POST /api/ask` — pregunta al Jefe de Gabinete (IA local, sin clave)
 
-- Todo en `config/settings.yaml` (riesgo, investigación, cartera, datos, informes, LLM, servidor). `gq/config.py` expone un `DotDict` mutable con validación de entorno.
-- `.env` (no versionado) se carga solo desde `quant.sh`: `XAI_API_KEY`, `XAI_MODEL`, `GQ_HOST`, `GQ_PORT`. `GQ_DATA_DIR`/`GQ_LOG_DIR`/`GQ_LOG_LEVEL` también se respetan.
-- La UI y la API escuchan por defecto en `127.0.0.1:8010`. **No hay autenticación**: no exponer fuera de localhost sin añadir capa de acceso.
-- Solo *paper trading*: no existen claves de exchange ni envío de órdenes reales.
-- La clave de xAI nunca se escribe en logs, base de datos, informes ni respuestas; `redact()` limpia patrones sensibles en eventos de error.
+--- 
 
-## API
+## 📜 LICENCIA
 
-| Método | Ruta | Descripción |
-|---|---|---|
-| `GET` | `/api/health` | `{ok, version, paper, booted, running, source, ts, boot_error}` |
-| `GET` | `/api/state` | Estado completo para el panel |
-| `GET` | `/api/reports/{report_id}` | Informe completo (`id`, `ts`, `kind`, `title`, `body` Markdown). 404 si no existe. |
-| `POST` | `/api/reports/generate` | `{"kind":"morning"\|"evening"}` → `{ok, id, kind, title}`. |
-| `POST` | `/api/command` | `{"command":"KILL"\|"PAUSE"\|"RESUME", "reason":"…"}`. |
-| `POST` | `/api/ask` | `{"question":"…"}` (máx. 600 caracteres) → `{answer}`. Preguntas directas de control (`kill`, `pausa`, `resume`…) ejecutan el comando. |
-| `GET` | `/api/market/{base}?limit=180` | Velas y métricas del activo (`base` p. ej. `BTC`; `limit` 40–500). |
-| `GET` | `/api/agents` | Snapshot de los siete agentes. |
-| `GET` | `/api/docs` | Swagger UI (generado por FastAPI). |
+**Todos los derechos reservados.** Este proyecto se publica como copia de referencia del autor.  
+Queda prohibida la redistribución, la copia, la apropiación, la modificación y la creación de obras derivadas sin autorización escrita.  
+Consulta [`LICENSE`](LICENSE) para condiciones completas.
 
-La consola `ask` reconoce intenciones en español: estado, riesgo (drawdown, exposición, límites, bloqueos), posiciones, operaciones/señales, mercado/régimen, estrategias/cartera, investigación y rechazos, «por qué no opera», ayuda y órdenes directas.
+Las dependencias de terceros y las fuentes tipográficas conservan sus propias licencias.
 
-## Licencia
+--- 
 
-**Todos los derechos reservados.** Este proyecto se publica como copia de referencia del autor. Queda prohibida la redistribución, la copia, la apropiación, la modificación y la creación de obras derivadas sin autorización escrita. Consulta [`LICENSE`](LICENSE).
+## 📬 CONTACTO / DOCS
 
-Diseño de la interfaz: ver `DESIGN.md`. Guía para agentes que trabajen en este repositorio: ver `AGENTS.md`.
+- **Diseño y desarrollo:** `fj2009 (ItoxCard)`
+- **Guía para agentes:** [`AGENTS.md`](AGENTS.md)
+- **Dirección visual:** [`DESIGN.md`](DESIGN.md)
+
+--- 
+
+<sub>© 2026 GROK QUANT V4 · Paper trading 100% simulado.  
+Código y diseño © 2026 fj2009 (ItoxCard) · Licencia propietaria estricta.</sub>
