@@ -1,0 +1,94 @@
+desk:
+  name: "GROK QUANT"
+  capital: 100.0
+  quote: "USDT"
+  loop_seconds: 30
+  warmup_days: 14
+  warmup_enabled: true
+
+data:
+  mode: "auto"            # auto | live | synthetic
+  exchange: "binanceusdm"
+  history_days: 60
+  warmup_days: 14
+  cache_ttl_seconds: 45
+  funding_cache_seconds: 300
+  symbols:
+    - "BTC/USDT:USDT"
+    - "ETH/USDT:USDT"
+    - "AAVE/USDT:USDT"
+    - "ARB/USDT:USDT"
+    - "TIA/USDT:USDT"
+  timeframes:
+    - "15m"
+
+research:
+  enabled: true
+  hour_utc: 2
+  train_fraction: 0.7
+  min_trades: 16
+  min_trades_oos: 8
+  max_drawdown: 0.12
+  max_drawdown_oos: 0.10
+  min_sharpe: 0.55
+  min_sharpe_oos: 0.35
+  min_profit_factor: 1.15
+  min_profit_factor_oos: 1.10
+  min_monthly_consistency: 0.50
+  min_symbols_profitable: 2
+  max_single_asset_dependence: 0.70
+  monte_carlo_runs: 200
+  monte_carlo_p5_min: -0.06
+  monte_carlo_min_prob_profit: 0.55
+  sensitivity_min_positive: 0.60
+  deflated_sharpe_min: 0.90
+  validator_cost_multiplier: 1.5
+
+risk:
+  risk_per_trade: 0.005
+  daily_loss_limit: 0.015
+  max_trades_per_day: 2
+  max_drawdown: 0.10
+  max_positions: 3
+  max_total_exposure: 1.0
+  max_symbol_exposure: 0.45
+  consecutive_loss_pause: 3
+  cooldown_minutes: 120
+  min_notional: 1.0
+  min_volume_24h: 10000000
+  max_spread_bps: 12
+  stop_pct: 0.015
+  breakeven_trigger: 0.0075
+  take_profit_rr: 2.0
+  trailing_enabled: true
+  trailing_atr_mult: 2.0
+  max_hold_bars: 96
+  fee_bps: 5.0
+  slippage_bps: 3.0
+  spread_bps: 1.5
+  funding_interval_hours: 8
+  default_funding_rate: 0.0001
+  cost_buffer_bps: 12
+
+portfolio:
+  max_correlation: 0.70
+  target_vol: 0.12
+  max_strategy_weight: 0.35
+  max_asset_exposure: 0.45
+  min_weight: 0.05
+
+reports:
+  morning_utc: 8
+  evening_utc: 20
+
+server:
+  host: "127.0.0.1"
+  port: 8010
+
+llm:
+  enabled: "auto"         # auto | true | false
+  provider: "ollama"      # ollama (local, sin clave) | xai (requiere XAI_API_KEY)
+  base_url: "http://127.0.0.1:11434/v1"
+  model: "qwen2.5-coder:3b-32k"
+  api_key_env: "XAI_API_KEY"   # solo se usa con provider xai
+  timeout_seconds: 60
